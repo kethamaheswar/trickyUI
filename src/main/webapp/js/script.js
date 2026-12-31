@@ -71,7 +71,48 @@
   addEventListener('resize',()=>{if(!unlocked){const r=runner.getBoundingClientRect(),margin=12;placeRunner(Math.min(Math.max(margin,r.left),Math.max(margin,innerWidth-runner.offsetWidth-margin)),Math.min(Math.max(78,r.top),Math.max(78,innerHeight-runner.offsetHeight-margin)),true);}});
   function getAudio(){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;if(!audioCtx)audioCtx=new Ctx();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
   function tone(freq,start,duration,type='sine',gain=.06){if(!soundOn)return;const ctx=getAudio();if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,start);g.gain.setValueAtTime(gain,start);g.gain.exponentialRampToValueAtTime(.001,start+duration);o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+duration);}
-  function playTune(){if(!soundOn)return;const ctx=getAudio();if(!ctx)return;[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,ctx.currentTime+i*.18,.22,'triangle',.07));}
+  function playFirework(start, duration=.75) {
+    if(!soundOn)return;
+    const ctx=getAudio();if(!ctx)return;
+    // A short filtered-noise burst gives a soft launch followed by a crisp cracker-like crackle.
+    const length=Math.floor(ctx.sampleRate*duration);
+    const buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++){
+      const envelope=Math.pow(1-i/length,1.8);
+      data[i]=(Math.random()*2-1)*envelope;
+    }
+    const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+    source.buffer=buffer;filter.type='highpass';filter.frequency.setValueAtTime(900,start);
+    filter.frequency.exponentialRampToValueAtTime(2600,start+duration*.45);
+    gain.gain.setValueAtTime(.001,start);gain.gain.linearRampToValueAtTime(.20,start+.035);
+    gain.gain.exponentialRampToValueAtTime(.001,start+duration);
+    source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+    source.start(start);source.stop(start+duration);
+    // Tiny bright pops layered over the burst.
+    for(let i=0;i<7;i++){
+      const t=start+.12+i*.065;
+      tone(1100+Math.random()*1500,t,.035,'square',.018);
+    }
+  }
+  function playTune(){
+    if(!soundOn)return;
+    const ctx=getAudio();if(!ctx)return;
+    // A short, brighter celebratory melody rather than the old repetitive beeps.
+    const notes=[659,784,988,784,880,1046,1318,1175,1046,988,784,1046,1318];
+    const start=ctx.currentTime+.08;
+    notes.forEach((f,i)=>tone(f,start+i*.19,.24,'sine',.055));
+    [0,.85,1.7,2.45].forEach((offset,i)=>playFirework(start+offset,.85+i*.08));
+    // Use the browser's built-in voice; no external audio file or download required.
+    if('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window){
+      window.setTimeout(()=>{
+        if(!soundOn)return;
+        const message=new SpeechSynthesisUtterance('Happy New Year 2027! Wishing you happiness, success, and wonderful surprises!');
+        message.rate=.92;message.pitch=1.08;message.volume=1;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(message);
+      },850);
+    }
+  }
   $('soundToggle').addEventListener('click',()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊':'🔇';$('soundToggle').setAttribute('aria-label',soundOn?'Mute sound':'Enable sound');if(soundOn){getAudio();tone(660,audioCtx.currentTime,.15);}});
   const canvas=$('celebrationCanvas'),ctx=canvas.getContext('2d');
   function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
