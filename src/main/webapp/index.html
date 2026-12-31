@@ -7,18 +7,35 @@
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
-  <main class="shell">
-    <header class="topbar"><div class="brand"><span class="brand-mark">✦</span> A LITTLE SURPRISE</div><button id="soundToggle" class="icon-button" aria-label="Toggle sound" title="Toggle sound">🔇</button></header>
+  <header class="topbar"><div class="brand"><span class="brand-mark">✦</span> A LITTLE SURPRISE</div><button id="soundToggle" class="icon-button" aria-label="Enable sound" title="Toggle sound">🔇</button></header>
+  <main>
     <section id="prankScreen" class="screen active">
-      <div class="eyebrow"><span class="live-dot"></span> NEW YEAR COUNTDOWN • 2027</div>
-      <div class="hero-copy"><p class="kicker">Before the year begins...</p><h1>Someone has a<br><span>surprise</span> for you.</h1><p class="subtitle">A tiny challenge. A big smile. Ready to claim your New Year wish?</p></div>
-      <div class="challenge-card">
-        <div class="card-top"><span class="pill">🎁 YOUR SURPRISE IS READY</span><span id="attemptCounter" class="attempts">0 / 5 escapes</span></div>
+      <div class="intro">
+        <div class="eyebrow"><span class="live-dot"></span> NEW YEAR COUNTDOWN • 2027</div>
+        <p class="kicker">Before the year begins...</p>
+        <h1>Someone has a<br><span>surprise</span> for you.</h1>
+        <p class="subtitle">A tiny challenge. A big smile. Catch the button to claim your New Year wish!</p>
+        <div class="status-line"><span class="pill">🎁 YOUR SURPRISE IS READY</span><span id="attemptCounter" class="attempts">0 / 5 escapes</span></div>
         <p id="teaseMessage" class="tease">Go on. Click the button. We promise it's easy. 😉</p>
-        <div id="playArea" class="play-area"><button id="catchButton" class="catch-button">Click for your surprise <span>↗</span></button></div>
-        <p id="hint" class="hint">Psst... the button might be a little shy.</p>
+        <p id="hint" class="hint">Psst... this cheeky cat is guarding your surprise.</p>
       </div>
-      <p class="footer-note">MADE WITH ✦ AND A LITTLE MISCHIEF</p>
+      <div id="runner" class="runner" aria-label="A cheeky cat holding the surprise button">
+        <svg class="cat-art" viewBox="0 0 220 150" role="img" aria-label="Cute cartoon cat holding a button">
+          <ellipse cx="110" cy="136" rx="68" ry="9" fill="#080719" opacity=".35"/>
+          <path d="M57 74 Q34 91 46 119 Q58 143 91 130 L133 130 Q166 144 180 116 Q188 91 164 73" fill="#f4a96f" stroke="#6e3b55" stroke-width="4"/>
+          <path d="M62 55 L57 13 Q56 4 66 12 L94 38 M158 55 L163 13 Q164 4 154 12 L126 38" fill="#f4a96f" stroke="#6e3b55" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M67 24 L70 17 L84 37 M153 24 L150 17 L136 37" fill="#f58fa8"/>
+          <ellipse cx="110" cy="69" rx="57" ry="48" fill="#ffc58e" stroke="#6e3b55" stroke-width="4"/>
+          <path d="M83 66 Q91 57 99 66 M121 66 Q129 57 137 66" fill="none" stroke="#513044" stroke-width="5" stroke-linecap="round"/>
+          <path d="M105 79 Q110 85 115 79" fill="none" stroke="#b85d75" stroke-width="4" stroke-linecap="round"/>
+          <path d="M110 83 Q103 93 95 87 M110 83 Q117 93 125 87" fill="none" stroke="#6e3b55" stroke-width="3" stroke-linecap="round"/>
+          <path d="M69 81 Q42 84 32 74 M69 91 Q43 96 35 91 M151 81 Q178 84 188 74 M151 91 Q177 96 185 91" fill="none" stroke="#6e3b55" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M70 110 Q81 95 96 108 L99 122 Q80 132 67 119Z M150 110 Q139 95 124 108 L121 122 Q140 132 153 119Z" fill="#ffc58e" stroke="#6e3b55" stroke-width="3"/>
+          <path d="M95 40 Q110 31 125 40" fill="none" stroke="#fff0cf" stroke-width="5" stroke-linecap="round"/>
+          <path d="M168 45 l7 -10 7 10 10 2 -8 7 2 10 -11 -5 -9 5 2 -10 -8 -7Z" fill="#ffd98a"/>
+        </svg>
+        <button id="catchButton" class="catch-button">Click for your surprise <span>↗</span></button>
+      </div>
     </section>
     <section id="countdownScreen" class="screen center-screen">
       <div class="eyebrow">YOU DID IT</div><div class="big-emoji">🎊</div><h2>Get ready...</h2><p class="subtitle">Your 2027 surprise is unlocking in</p><div id="countdown" class="countdown">3</div>
