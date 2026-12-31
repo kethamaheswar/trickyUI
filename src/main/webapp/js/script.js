@@ -48,9 +48,25 @@
     if(busy)return;busy=true;show(countdownScreen);let n=3;$('countdown').textContent=n;
     const timer=setInterval(()=>{n--;if(n>0)$('countdown').textContent=n;else{clearInterval(timer);show(celebration);launchCelebration();playTune();}},1000);
   }
-  // Listen on the complete cat + button unit, not only the button.
-  runner.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!unlocked)escapeAttempt(e);});
-  runner.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!unlocked&&!busy){e.preventDefault();escapeAttempt(e);}},{passive:false});
+  // Detect the pointer against the visible cat and button rectangles.
+  // This remains reliable while the runner is animating to a new position.
+  const cat = runner.querySelector('.cat-art');
+  function pointerIsOverTarget(e){
+    const x=e.clientX,y=e.clientY;
+    return [cat,button].some(el=>{
+      const r=el.getBoundingClientRect();
+      return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
+    });
+  }
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse'&&!unlocked&&!busy&&pointerIsOverTarget(e))escapeAttempt(e);
+  });
+  document.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='mouse'&&!unlocked&&!busy&&pointerIsOverTarget(e)){
+      e.preventDefault();
+      escapeAttempt(e);
+    }
+  },{passive:false});
   button.addEventListener('click',()=>{if(unlocked)startSurprise();});
   addEventListener('resize',()=>{if(!unlocked){const r=runner.getBoundingClientRect(),margin=12;placeRunner(Math.min(Math.max(margin,r.left),Math.max(margin,innerWidth-runner.offsetWidth-margin)),Math.min(Math.max(78,r.top),Math.max(78,innerHeight-runner.offsetHeight-margin)),true);}});
   function getAudio(){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;if(!audioCtx)audioCtx=new Ctx();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
