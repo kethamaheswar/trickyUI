@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d25"><meta name="description" content="A little New Year surprise for you.">
+  <title>Your 2027 Surprise ✨</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="brand-mark">✦</span> A LITTLE SURPRISE</div><button id="soundToggle" class="icon-button" aria-label="Toggle sound" title="Toggle sound">🔇</button></header>
+    <section id="prankScreen" class="screen active">
+      <div class="eyebrow"><span class="live-dot"></span> NEW YEAR COUNTDOWN • 2027</div>
+      <div class="hero-copy"><p class="kicker">Before the year begins...</p><h1>Someone has a<br><span>surprise</span> for you.</h1><p class="subtitle">A tiny challenge. A big smile. Ready to claim your New Year wish?</p></div>
+      <div class="challenge-card">
+        <div class="card-top"><span class="pill">🎁 YOUR SURPRISE IS READY</span><span id="attemptCounter" class="attempts">0 / 5 escapes</span></div>
+        <p id="teaseMessage" class="tease">Go on. Click the button. We promise it's easy. 😉</p>
+        <div id="playArea" class="play-area"><button id="catchButton" class="catch-button">Click for your surprise <span>↗</span></button></div>
+        <p id="hint" class="hint">Psst... the button might be a little shy.</p>
+      </div>
+      <p class="footer-note">MADE WITH ✦ AND A LITTLE MISCHIEF</p>
+    </section>
+    <section id="countdownScreen" class="screen center-screen">
+      <div class="eyebrow">YOU DID IT</div><div class="big-emoji">🎊</div><h2>Get ready...</h2><p class="subtitle">Your 2027 surprise is unlocking in</p><div id="countdown" class="countdown">3</div>
+    </section>
+    <section id="celebrationScreen" class="screen center-screen">
+      <div class="eyebrow"><span class="live-dot"></span> A BRAND NEW BEGINNING</div><div class="big-emoji">🥂</div>
+      <p class="kicker">The best is yet to come</p><h2>HAPPY NEW<br><span>YEAR 2027!</span></h2>
+      <p class="wish">May your days sparkle with joy, your dreams turn into plans, and your plans turn into beautiful realities. Here's to fresh starts and unforgettable memories!</p>
+      <div class="wish-tag">✨ WISHING YOU 365 DAYS OF MAGIC ✨</div>
+      <div class="actions"><button id="restartButton" class="secondary-button">↻ Play again</button><button id="shareButton" class="primary-button">Share the surprise ↗</button></div>
+    </section>
+  </main>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+  <script src="js/script.js"></script>
+</body></html>
