@@ -44,9 +44,34 @@
       placeRunner(Math.max(12,(innerWidth-runner.offsetWidth)/2),Math.max(90,(innerHeight-runner.offsetHeight)/2));
     }else moveRunner(e.clientX,e.clientY);
   }
+  function chooseSoftFemaleVoice(){
+    if(!('speechSynthesis' in window))return null;
+    const voices=window.speechSynthesis.getVoices();
+    const english=voices.filter(v=>/^en([_-]|$)/i.test(v.lang));
+    const preferred=english.find(v=>/samantha|zira|jenny|aria|susan|eva|female|google.*(us|uk).*english/i.test(v.name));
+    return preferred||english.find(v=>/natural|neural/i.test(v.name))||english[0]||voices[0]||null;
+  }
+  function speakSoft(text,rate=.88,pitch=1.12){
+    if(!soundOn||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;
+    const utterance=new SpeechSynthesisUtterance(text);
+    const voice=chooseSoftFemaleVoice();
+    if(voice)utterance.voice=voice;
+    utterance.lang=voice?.lang||'en-US';
+    utterance.rate=rate;utterance.pitch=pitch;utterance.volume=.78;
+    window.speechSynthesis.speak(utterance);
+  }
   function startSurprise(){
-    if(busy)return;busy=true;show(countdownScreen);let n=3;$('countdown').textContent=n;
-    const timer=setInterval(()=>{n--;if(n>0)$('countdown').textContent=n;else{clearInterval(timer);show(celebration);launchCelebration();playTune();}},1000);
+    if(busy)return;busy=true;show(countdownScreen);let n=3;
+    const sayNumber=()=>{if(soundOn)speakSoft(['','One','Two','Three'][n],.82,1.14);};
+    $('countdown').textContent=n;sayNumber();
+    const timer=setInterval(()=>{
+      n--;
+      if(n>0){$('countdown').textContent=n;sayNumber();}
+      else{
+        clearInterval(timer);
+        show(celebration);launchCelebration();playTune();
+      }
+    },1000);
   }
   // Detect the pointer against the visible cat and button rectangles.
   // This remains reliable while the runner is animating to a new position.
@@ -96,21 +121,16 @@
   }
   function playTune(){
     if(!soundOn)return;
-    const ctx=getAudio();if(!ctx)return;
-    // A short, brighter celebratory melody rather than the old repetitive beeps.
-    const notes=[659,784,988,784,880,1046,1318,1175,1046,988,784,1046,1318];
-    const start=ctx.currentTime+.08;
-    notes.forEach((f,i)=>tone(f,start+i*.19,.24,'sine',.055));
-    [0,.85,1.7,2.45].forEach((offset,i)=>playFirework(start+offset,.85+i*.08));
-    // Use the browser's built-in voice; no external audio file or download required.
-    if('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window){
-      window.setTimeout(()=>{
-        if(!soundOn)return;
-        const message=new SpeechSynthesisUtterance('Happy New Year 2027! Wishing you happiness, success, and wonderful surprises!');
-        message.rate=.92;message.pitch=1.08;message.volume=1;
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(message);
-      },850);
+    const ctx=getAudio();if(ctx){
+      const notes=[659,784,988,784,880,1046,1318,1175,1046,988,784,1046,1318];
+      const start=ctx.currentTime+.08;
+      notes.forEach((f,i)=>tone(f,start+i*.19,.24,'sine',.045));
+      [0,.85,1.7,2.45].forEach((offset,i)=>playFirework(start+offset,.85+i*.08));
+    }
+    // Soft, feminine-sounding English voice where the browser provides one.
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      window.setTimeout(()=>speakSoft('Happy New Year!',.84,1.18),450);
     }
   }
   $('soundToggle').addEventListener('click',()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊':'🔇';$('soundToggle').setAttribute('aria-label',soundOn?'Mute sound':'Enable sound');if(soundOn){getAudio();tone(660,audioCtx.currentTime,.15);}});
